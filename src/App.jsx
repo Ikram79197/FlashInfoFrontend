@@ -3,6 +3,7 @@ import Dashboard from "./Dashboard.jsx";
 import FlashInfo from "./FlashInfo";
 import SyntheseGlobale from "./SyntheseGlobale.jsx";
 import Sidebar from "./Sidebar.jsx";
+import Login from "./Login.jsx";
 import { Layout, Menu } from "antd";
 import {
   DashboardOutlined,
@@ -12,15 +13,21 @@ import {
 
 
 export default function App() {
-  const [activeKey, setActiveKey] = useState("syntheseGlobale");
+  const [activeKey, setActiveKey] = useState("flash-info");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  if (!isLoggedIn) {
+    return <Login onLogin={() => setIsLoggedIn(true)} />;
+  }
+
   return (
-    <Layout className="min-h-screen bg-background-light text-zinc-800 font-display">
+    <div className="min-h-screen bg-background-light text-zinc-800 font-display flex flex-col lg:flex-row">
       <Sidebar selectedKey={activeKey} onSelect={setActiveKey} />
-      <Layout style={{ marginLeft: 220 }}>
+      <div className="flex-1 lg:ml-56">
         {activeKey === "dashboard" && <Dashboard />}
         {activeKey === "syntheseGlobale" && <SyntheseGlobale />}
         {activeKey === "flash-info" && <FlashInfo />}
-      </Layout>
-    </Layout>
+      </div>
+    </div>
   );
 }

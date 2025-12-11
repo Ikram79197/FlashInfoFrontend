@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-import { Layout, Menu } from "antd";
+import { Layout, Menu, Drawer } from "antd";
 import {
   DashboardOutlined,
   FileTextOutlined,
@@ -12,53 +12,78 @@ import {
 const { Sider } = Layout;
 
 export default function Sidebar({ selectedKey, onSelect }) {
-  const [open, setOpen] = useState(true);
+  const [drawerVisible, setDrawerVisible] = useState(true);
 
   return (
     <>
-      {/* Bouton menu hamburger */}
-      <div
-        style={{ position: 'fixed', top: 20, left: 20, zIndex: 200, cursor: 'pointer', background: '#fff', borderRadius: 8, boxShadow: '0 2px 8px rgba(0,0,0,0.08)', padding: 8 }}
-        onClick={() => setOpen(!open)}
+      {/* Bouton toggle pour toutes les tailles d'écran */}
+      <button
+        className="fixed top-4 left-4 z-50 bg-white rounded-lg shadow-md p-3 hover:bg-gray-50 transition-colors"
+        onClick={() => setDrawerVisible(true)}
       >
-        {open ? <CloseOutlined style={{ fontSize: 24 }} /> : <MenuOutlined style={{ fontSize: 24 }} />}
-      </div>
+        <MenuOutlined style={{ fontSize: 20, color: '#374151' }} />
+      </button>
 
-      {/* Menu latéral */}
-      <div
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: open ? 0 : -240,
-          bottom: 0,
-          width: 220,
-          height: '100vh',
-          zIndex: 100,
-          background: '#f8fafc',
-          borderRight: '1px solid #e5e7eb',
-          boxShadow: open ? '2px 0 8px rgba(0,0,0,0.08)' : 'none',
-          transition: 'left 0.3s cubic-bezier(.4,0,.2,1)',
-          display: 'flex',
-          flexDirection: 'column',
-        }}
+      {/* Drawer pour toutes les tailles d'écran */}
+      <Drawer
+        placement="left"
+        open={drawerVisible}
+        onClose={() => setDrawerVisible(false)}
+        width={240}
+        styles={{ body: { padding: 0 } }}
+        headerStyle={{ display: 'none' }}
+        mask={false}
+        closable={false}
       >
-        <div style={{ textAlign: "center", padding: 30, width: "100%" }}>
-          <span className="text-lg font-bold text-primary">Flash Info</span>
+        <div className="flex flex-col h-full bg-white/98 backdrop-blur-sm border-r border-gray-200 shadow-lg">
+          {/* Header avec bouton de fermeture */}
+          <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-blue-50/95">
+            <span className="text-xl font-bold text-blue-700">Flash Info</span>
+            <button
+              onClick={() => setDrawerVisible(false)}
+              className="p-2 hover:bg-blue-100 rounded-full transition-colors"
+            >
+              <CloseOutlined style={{ fontSize: 16, color: '#1d4ed8' }} />
+            </button>
+          </div>
+          
+          {/* Menu */}
+          <div className="flex-1 py-4">
+            <Menu
+              mode="inline"
+              selectedKeys={[selectedKey]}
+              onClick={({ key }) => { onSelect(key); }}
+              className="border-r-0"
+              style={{ 
+                backgroundColor: 'transparent',
+                fontSize: '13px'
+              }}
+              items={[
+                { 
+                  key: "flash-info", 
+                  icon: <InfoCircleOutlined style={{ color: '#3b82f6' }} />, 
+                  label: <span className="font-medium">Flash Info</span>
+                },
+                { 
+                  key: "syntheseGlobale", 
+                  icon: <FileTextOutlined style={{ color: '#3b82f6' }} />, 
+                  label: <span className="font-medium">Synthèse globale</span>
+                },
+                { 
+                  key: "dashboard", 
+                  icon: <DashboardOutlined style={{ color: '#3b82f6' }} />, 
+                  label: <span className="font-medium">Dashboard</span>
+                },
+                { 
+                  key: "settings", 
+                  icon: <SettingOutlined style={{ color: '#3b82f6' }} />, 
+                  label: <span className="font-medium">Settings</span>
+                },
+              ]}
+            />
+          </div>
         </div>
-        <Menu
-          mode="inline"
-          selectedKeys={[selectedKey]}
-          onClick={({ key }) => onSelect(key)}
-          className="border-r-0 mt-2"
-          items={[
-            { key: "syntheseGlobale", icon: <FileTextOutlined />, label: "Synthèse globale" },
-            { key: "flash-info", icon: <InfoCircleOutlined />, label: "Flash Info" },
-            { key: "dashboard", icon: <DashboardOutlined />, label: "Dashboard" },
-            { key: "settings", icon: <SettingOutlined />, label: "Settings" },
-          ]}
-        />
-        {/* ...existing code... */}
-      </div>
-	</>
+      </Drawer>
+    </>
   );
 }

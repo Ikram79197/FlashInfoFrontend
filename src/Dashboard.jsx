@@ -93,53 +93,16 @@ const regionsColumns = [
   },
 ];
 
-const regionsData = [
-  {
-    key: "eu",
-    region: "Europe",
-    revenue: "€4,125M",
-    evolution: "+12.5%",
-    colorClass: "text-emerald-500",
-    tagColor: "green",
-    status: "High Growth",
-  },
-  {
-    key: "na",
-    region: "North America",
-    revenue: "€3,560M",
-    evolution: "+8.2%",
-    colorClass: "text-emerald-500",
-    tagColor: "green",
-    status: "High Growth",
-  },
-  {
-    key: "apac",
-    region: "Asia-Pacific",
-    revenue: "€1,890M",
-    evolution: "+3.1%",
-    colorClass: "text-orange-500",
-    tagColor: "orange",
-    status: "Moderate",
-  },
-  {
-    key: "latam",
-    region: "Latin America",
-    revenue: "€293M",
-    evolution: "-1.4%",
-    colorClass: "text-red-500",
-    tagColor: "red",
-    status: "Declining",
-  },
-];
+
 
 function Dashboard() {
   return (
     <Content className="p-4 md:p-6 lg:p-8">
       {/* Header */}
         <div style={{ textAlign: "center", padding: 50, width: "100%" }}>
-          <h1 className="text-2xl font-bold text-zinc-900">Dashboard</h1>
+          <h1 className="text-2xl font-bold text-zinc-900">Tableau de bord</h1>
           <p className="text-zinc-500">
-            Welcome back, here is your revenue summary.
+            Bon retour, voici votre résumé des revenus.
           </p>
         </div>
         {/* <div className="flex items-center gap-2">
@@ -206,7 +169,7 @@ function Dashboard() {
           </Card>
           {/* Revenue by Type (donut) - moved below the global chart */}
           <Card className="bg-card-light border border-border-light rounded-lg shadow-sm">
-            <h3 className="text-lg font-semibold text-zinc-900 mb-4">Revenue by Type</h3>
+            <h3 className="text-lg font-semibold text-zinc-900 mb-4">Revenus par Type</h3>
             <div className="h-56 relative flex items-center justify-center mb-4">
               <svg className="w-full h-full" viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="40" fill="none" stroke="#67e8f9" strokeWidth="12" />
@@ -242,9 +205,9 @@ function Dashboard() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
               <div>
                 <h3 className="text-lg font-semibold text-zinc-900">
-                  Revenue Trend
+                  Tendance des Revenus
                 </h3>
-                <p className="text-sm text-zinc-500">Year to Date performance</p>
+                <p className="text-sm text-zinc-500">Performance depuis le début de l'année</p>
               </div>
               <div className="flex items-center gap-4 mt-3 sm:mt-0 text-sm">
                 <div className="flex items-center">
@@ -270,7 +233,7 @@ function Dashboard() {
                   <text x="30" y="225" textAnchor="end">0</text>
                   <text x="60" y="235" textAnchor="middle">Jan</text>
                   <text x="130" y="235" textAnchor="middle">Mar</text>
-                  <text x="200" y="235" textAnchor="middle">May</text>
+                  <text x="200" y="235" textAnchor="middle">Mai</text>
                   <text x="270" y="235" textAnchor="middle">Jul</text>
                   <text x="340" y="235" textAnchor="middle">Sep</text>
                   <text x="410" y="235" textAnchor="middle">Nov</text>
